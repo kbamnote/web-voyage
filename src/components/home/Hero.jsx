@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Navbar from "../common/Navbar";
 
 // Temporary image from Unsplash (replace later with your own)
 const bgImage =
@@ -116,37 +117,18 @@ export default function Hero() {
         )}
       </AnimatePresence>
 
-      {/* Navbar (Appears Last) */}
+      {/* Enhanced Navbar (Appears Last) */}
       <AnimatePresence>
         {step === 3 && (
-          <motion.nav
+          <motion.div
             key="navbar"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: -100 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            className="absolute top-0 left-0 w-full flex justify-between items-center px-6 md:px-12 py-6 z-10 bg-black/20 backdrop-blur-sm"
-            style={{ fontFamily: "'Poppins', sans-serif" }}
+            className="absolute top-0 left-0 w-full z-10"
           >
-            {/* Logo */}
-            <div className="text-left cursor-pointer">
-              <h1 className="text-lg md:text-xl font-bold tracking-wide text-cyan-400">
-                WebVoyage
-              </h1>
-            </div>
-
-            {/* Navbar Links */}
-            <div className="hidden md:flex space-x-10 text-sm uppercase font-semibold tracking-wide">
-              <button className="hover:text-cyan-400 transition">Services</button>
-              <button className="hover:text-cyan-400 transition">Projects</button>
-              <button className="hover:text-cyan-400 transition">About</button>
-              <button className="hover:text-cyan-400 transition">Contact</button>
-            </div>
-
-            {/* Right Button */}
-            <button className="text-sm font-semibold uppercase px-4 py-2 rounded-lg border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition">
-              Let’s Build
-            </button>
-          </motion.nav>
+            <Navbar />
+          </motion.div>
         )}
       </AnimatePresence>
     </section>
