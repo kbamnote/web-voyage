@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Global cursor hiding for custom animated cursor */
+* {
+  cursor: none !important;
+}
+
+/* Ensure smooth scrolling and prevent cursor flicker */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  cursor: none !important;
+  overflow-x: hidden;
+  background: #000000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* WebVoyage theme enhancements */
+.bg-space-gradient {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+/* Smooth transitions for interactive elements */
+button, a, .hoverable {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glow effects for enhanced sci-fi feel */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 174, 239, 0.3);
+}
+
+/* Prevent text selection interference with cursor */
+::selection {
+  background: rgba(0, 255, 255, 0.2);
+}
+
+::-moz-selection {
+  background: rgba(0, 255, 255, 0.2);
+}
